@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fcfaf7">
+  <title>ถึงปิ่น จากดรีม</title>
+  <style>
+    :root{--ink:#181818;--muted:#77736f;--paper:#fcfaf7;--line:#e9e4df;--accent:#e85786;--lav:#8b63d9;--shadow:0 24px 70px rgba(51,34,39,.13)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(145deg,#f7eee9,#fdfbf8 45%,#f4edf8);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",sans-serif;min-height:100vh}
+    button{font:inherit}
+    .shell{width:min(100%,470px);min-height:100svh;margin:auto;background:var(--paper);box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .top{position:sticky;top:0;z-index:20;background:rgba(252,250,247,.9);backdrop-filter:blur(18px);padding:max(14px,env(safe-area-inset-top)) 17px 12px;border-bottom:1px solid rgba(233,228,223,.75)}
+    .progress{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:12px}.progress span{height:3px;border-radius:8px;background:#ddd8d4;overflow:hidden}.progress span:after{content:"";display:block;height:100%;width:0;background:#302d2e;transition:.45s}.progress span.on:after{width:100%}
+    .account{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#f6b44c,#ea4a74,#9456d8)}.avatar i{display:grid;place-items:center;width:100%;height:100%;border:2px solid var(--paper);border-radius:50%;background:#f4e7e9;font-style:normal;font-size:12px;font-weight:800}.who{font-size:13px;font-weight:700}.who small{display:block;color:var(--muted);font-weight:500;margin-top:1px}.close{margin-left:auto;border:0;background:none;font-size:23px;color:#383434;cursor:pointer}
+    .story{display:none;min-height:calc(100svh - 76px);padding:24px 20px 34px;animation:enter .45s ease}.story.active{display:flex;flex-direction:column}@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+    .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:8px 0 12px}.hero{font-family:Georgia,"Noto Serif Thai",serif;font-size:clamp(35px,10vw,48px);line-height:1.14;letter-spacing:-.035em;margin:0}.sub{color:#5e5956;line-height:1.75;font-size:15px;margin:15px 0 22px}
+    .media{position:relative;border-radius:24px;overflow:hidden;background:#1d1d20;box-shadow:0 17px 42px rgba(32,25,28,.15)}.media img{width:100%;display:block}.media.discord{max-height:50svh}.media.discord img{max-height:50svh;object-fit:cover;object-position:top}.tag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(9px);padding:8px 11px;border-radius:10px;font-size:12px;font-weight:700;transform:rotate(-2deg)}
+    .quote{margin:20px 4px 0;border-left:2px solid #242121;padding:2px 0 2px 14px;font-family:Georgia,"Noto Serif Thai",serif;font-size:21px;line-height:1.45}.date{color:var(--muted);font-size:12px;margin-top:8px}
+    .next{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:12px}.next button,.yes{border:0;background:#1e1d1d;color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.14);transition:.18s}.next button:hover,.yes:hover{transform:translateY(-2px)}.hint{font-size:12px;color:var(--muted)}
+    .photo-card{background:#fff;padding:9px 9px 16px;border-radius:22px;box-shadow:0 18px 45px rgba(41,27,31,.15);transform:rotate(-1.25deg);margin:7px 2px 18px}.photo-card img{width:100%;display:block;border-radius:16px}.caption{display:flex;gap:10px;padding:12px 5px 0;font-size:13px;line-height:1.55}.caption b{white-space:nowrap}
+    .note-card{margin:22px 0;padding:26px 22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#fff,#fbf5f5);position:relative}.note-card:before{content:"♡";position:absolute;right:18px;top:12px;font-size:27px;color:var(--accent)}.note-card p{font-family:Georgia,"Noto Serif Thai",serif;font-size:21px;line-height:1.72;margin:0}.signature{text-align:right;margin-top:17px;font-size:13px;color:var(--muted)}
+    .question{justify-content:center;text-align:center;background:radial-gradient(circle at 50% 25%,#f8dce4 0,transparent 32%),var(--paper)}.question .mini{font-size:12px;letter-spacing:.13em;color:var(--muted);margin-bottom:14px}.question h1{font-family:Georgia,"Noto Serif Thai",serif;font-size:clamp(39px,12vw,58px);line-height:1.15;margin:0}.question h1 em{display:block;font-style:normal;color:var(--accent)}.question p{color:var(--muted);line-height:1.7}.choices{position:relative;min-height:120px;margin-top:12px;display:flex;align-items:flex-start;justify-content:center;gap:10px}.yes{background:linear-gradient(135deg,#df4777,#8b58d5);min-width:160px}.later{border:1px solid var(--line);background:#fff;color:#5f5a57;padding:13px 18px;border-radius:999px;cursor:pointer;transition:.16s;white-space:nowrap}
+    .result{display:none;position:absolute;inset:0;z-index:30;place-items:center;text-align:center;padding:28px;background:linear-gradient(145deg,#fff9f7,#f5e8f6)}.result.show{display:grid;animation:enter .5s ease}.result h2{font-family:Georgia,"Noto Serif Thai",serif;font-size:42px;margin:10px 0}.result p{line-height:1.75;color:#5f5957}.heart{font-size:64px;animation:pulse 1s infinite alternate}@keyframes pulse{to{transform:scale(1.12)}}
+    .burst{position:fixed;pointer-events:none;font-size:22px;z-index:40;animation:burst 1.5s ease-out forwards}@keyframes burst{to{transform:translate(var(--x),-150px) rotate(25deg);opacity:0}}
+    @media(min-width:700px){body{padding:28px}.shell{min-height:calc(100svh - 56px);border-radius:30px}.story{min-height:calc(100svh - 132px)}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="progress" aria-label="ความคืบหน้า"><span class="on"></span><span></span><span></span></div>
+      <div class="account"><div class="avatar"><i>D</i></div><div class="who">dream.to.pin <small>Close Friends · สำหรับปิ่นคนเดียว</small></div><button class="close" aria-label="เริ่มใหม่" onclick="go(1)">×</button></div>
+    </header>
+
+    <section class="story active" data-step="1">
+      <div class="eyebrow">Our first message</div>
+      <h1 class="hero">มันเริ่มจาก<br>แชทธรรมดา ๆ</h1>
+      <p class="sub">วันที่ 2 มิถุนายน 2024 ดรีมกับปิ่นเริ่มคุยกันครั้งแรกใน Discord — ตอนนั้นยังไม่รู้เลยว่าแชทนี้จะกลายเป็นเรื่องที่ดรีมอยากจำไว้ที่สุด</p>
+      <div class="media discord"><img src="discord-first-chat.png" alt="ภาพแชท Discord แรกที่ดรีมกับปิ่นคุยกัน"><span class="tag">the beginning ✦</span></div>
+      <div class="quote">“ใครรรร เล่นวาโรมั้ยคุม”</div><div class="date">02.06.2024 · แชทแรกของเรา</div>
+      <div class="next"><button onclick="go(2)">ดูต่อ</button><span class="hint">เรื่องของดรีมกับปิ่น เพิ่งเริ่มเอง</span></div>
+    </section>
+
+    <section class="story" data-step="2">
+      <div class="eyebrow">Pin, through Dream's eyes</div>
+      <h1 class="hero">จากชื่อในแชท<br>กลายเป็นคนโปรด</h1>
+      <p class="sub">ยิ่งได้คุย ดรีมก็ยิ่งอยากรู้จักปิ่นมากขึ้น ทุกภาพ ทุกเรื่องเล็ก ๆ และทุกครั้งที่ได้คุยกัน ทำให้วันธรรมดาของดรีมมีความหมายขึ้นมา</p>
+      <div class="photo-card"><img src="pin-instagram-grid.png" alt="ภาพโมเมนต์ต่าง ๆ ของปิ่นในสไตล์ Instagram"><div class="caption"><b>dream.to.pin</b><span>นี่คือคนที่ทำให้ดรีมหยุดมองไม่ได้เลย 🤍</span></div></div>
+      <div class="next"><button onclick="go(3)">ไปหน้าสุดท้าย</button><span class="hint">ดรีมมีอะไรอยากถาม</span></div>
+    </section>
+
+    <section class="story question" data-step="3">
+      <div class="mini">DREAM IS ASKING PIN...</div>
+      <h1>ปิ่น<br><em>เป็นแฟนกับดรีมนะ</em></h1>
+      <p>ให้ดรีมได้ดูแลปิ่น และเขียนเรื่องของเราต่อจากแชทแรกไปด้วยกันนะ</p>
+      <div class="choices" id="choices"><button class="yes" onclick="sayYes()">เป็นแฟนกัน 🤍</button><button class="later" id="later">ขอคิดดูก่อน</button></div>
+    </section>
+
+    <section class="result" id="result"><div><div class="heart">🤍</div><h2>ดรีมมีแฟนชื่อปิ่นแล้ว</h2><p>ขอบคุณที่เลือกดรีมนะ<br>ต่อจากนี้ฝากตัวด้วยนะคะ คุณแฟน ♡</p><button class="yes" onclick="celebrate()">รับกอดจากดรีม</button></div></section>
+  </main>
+  <script>
+    const stories=[...document.querySelectorAll('.story')];
+    const bars=[...document.querySelectorAll('.progress span')];
+    function go(n){stories.forEach((s,i)=>s.classList.toggle('active',i===n-1));bars.forEach((b,i)=>b.classList.toggle('on',i<n));window.scrollTo(0,0);}
+    const later=document.getElementById('later');
+    function dodge(){const box=document.getElementById('choices').getBoundingClientRect();const x=(Math.random()-.5)*Math.min(210,box.width-later.offsetWidth);const y=45+Math.random()*45;later.style.position='absolute';later.style.left=`calc(50% + ${x}px)`;later.style.top=y+'px';later.style.transform='translateX(-50%)';later.textContent=['ยังไม่ให้คิด 😳','เลือกอีกทีนะ','กดอีกปุ่มสิ 🤍'][Math.floor(Math.random()*3)];}
+    later.addEventListener('mouseenter',dodge);later.addEventListener('touchstart',e=>{e.preventDefault();dodge()},{passive:false});later.addEventListener('click',dodge);
+    function sayYes(){document.getElementById('result').classList.add('show');celebrate();}
+    function celebrate(){for(let i=0;i<28;i++)setTimeout(()=>{const e=document.createElement('span');e.className='burst';e.textContent=['♡','♥','✦','🤍'][Math.floor(Math.random()*4)];e.style.left=(15+Math.random()*70)+'vw';e.style.top=(60+Math.random()*25)+'vh';e.style.setProperty('--x',((Math.random()-.5)*180)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1600)},i*45)}
+  </script>
+</body>
+</html>
